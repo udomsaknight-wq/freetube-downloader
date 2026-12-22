@@ -307,16 +307,11 @@ class MainActivity : Activity() {
                         result.suggestedFileName,
                         result.mimeType
                     )
-                    val warnLine = result.warningMessage?.let { "
-คำเตือน: $it" } ?: ""
-                    probeText.text = "พร้อมดาวน์โหลด
-ชื่อไฟล์: $fileName
-ชนิดไฟล์: $mime
-ขนาด: $size$warnLine"
+                    val warnLine = result.warningMessage?.let { "\nคำเตือน: $it" } ?: ""
+                    probeText.text = "พร้อมดาวน์โหลด\nชื่อไฟล์: $fileName\nชนิดไฟล์: $mime\nขนาด: $size$warnLine"
                     statusBanner.text = "ตรวจสอบลิงก์เรียบร้อย"
                 } else {
-                    probeText.text = "ตรวจสอบไม่ผ่าน
-${result.errorMessage ?: "เกิดข้อผิดพลาด"}"
+                    probeText.text = "ตรวจสอบไม่ผ่าน\n${result.errorMessage ?: "เกิดข้อผิดพลาด"}"
                     statusBanner.text = "ไม่สามารถดาวน์โหลดลิงก์นี้ได้"
                 }
             }
@@ -354,8 +349,7 @@ ${result.errorMessage ?: "เกิดข้อผิดพลาด"}"
                     enqueueDownload(validation.uri, probe)
                 } else {
                     probeCard.visibility = View.VISIBLE
-                    probeText.text = "ตรวจสอบไม่ผ่าน
-${probe.errorMessage ?: "เกิดข้อผิดพลาด"}"
+                    probeText.text = "ตรวจสอบไม่ผ่าน\n${probe.errorMessage ?: "เกิดข้อผิดพลาด"}"
                     statusBanner.text = "ยกเลิกการดาวน์โหลดเนื่องจากลิงก์มีข้อผิดพลาด"
                     showMessage(probe.errorMessage ?: "ตรวจสอบลิงก์ไม่ผ่าน")
                 }
@@ -579,8 +573,7 @@ ${probe.errorMessage ?: "เกิดข้อผิดพลาด"}"
             "ความเป็นส่วนตัว:",
             "• แอปไม่เก็บข้อมูลส่วนบุคคล ไม่ส่งลิงก์ไปยังเซิร์ฟเวอร์ภายนอก และไม่มีโฆษณา",
             "• ประวัติรายการดาวน์โหลดถูกเก็บไว้ในเครื่องของคุณเท่านั้น และสามารถลบออกได้ทุกเมื่อ"
-        ).joinToString("
-")
+        ).joinToString("\n")
 
         AlertDialog.Builder(this)
             .setTitle("เงื่อนไขและความเป็นส่วนตัว")

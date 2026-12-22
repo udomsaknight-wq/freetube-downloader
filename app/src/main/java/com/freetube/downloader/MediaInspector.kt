@@ -89,7 +89,7 @@ object MediaInspector {
 
     private fun parseContentDisposition(header: String?): String? {
         if (header.isNullOrBlank()) return null
-        val match = Regex("filename\*?=(?:UTF-8''|\")?([^\";\r\n]+)", RegexOption.IGNORE_CASE)
+        val match = Regex("filename\\*?=(?:UTF-8''|\")?([^\";\\r\\n]+)", RegexOption.IGNORE_CASE)
             .find(header)
         return match?.groupValues?.getOrNull(1)?.trim()
     }
